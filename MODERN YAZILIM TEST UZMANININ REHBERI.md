@@ -156,7 +156,168 @@ Yazılım geliştirme sürecinin sonunda, ürün müşteriye sunulmadan önce ve
 
 ## **2.1 Agile ve DevOps Ortamlarında Test**
 
-Agile metodolojisi, yazılım geliştirme sürecini hızlandırmış ve test uzmanının rolünü önemli ölçüde dönüştürmüştür. DevOps çerçevesinde test ve geliştirme süreçleri entegre edilmiş, kısıtlı zaman dilimlerinde kaliteyi sürdürülebilir şekilde sağlamak gerekli hâle gelmiştir. CI/CD hatlarında testler otomatikleştirilir, her sprint sürecinde düzenli olarak çalıştırılır ve hızlı geri bildirim sağlanır.
+Agile metodolojisi, yazılım geliştirme sürecini iteratif ve hızlı teslimat odaklı hâle getirmiştir. Bu dönüşüm, test uzmanının rolünü klasik “sprint sonunda test eden kişi” modelinden çıkarıp, sürecin başından itibaren kaliteyi sahiplenen bir rol hâline getirmiştir.
+
+**1. Agile’da Test Uzmanının Rolü**
+
+Agile ekiplerde testçi:
+
+- Sprint planning’e katılır.
+- User story’leri daha yazılırken inceler.
+- Acceptance Criteria’ların netliğini sorgular.
+- Edge case’leri erken aşamada ortaya çıkarır.
+- Geliştirici ile paralel çalışır.
+
+Örneğin:
+
+User Story: “Kullanıcı kredi kartı ile ödeme yapabilmelidir.”
+
+Test uzmanı burada şunları sorar:
+
+- 3D Secure zorunlu mu?
+- Yabancı kart senaryosu var mı?
+- Limit aşımı nasıl ele alınır?
+- Timeout durumunda sistem nasıl davranır?
+- Aynı ödeme isteği iki kez gönderilirse ne olur? (idempotency)
+
+**2. Shift-Left Testing Yaklaşımı**
+
+DevOps kültüründe test süreci “sona bırakılan” bir adım değildir.
+
+Shift-left yaklaşımı:
+
+- Test senaryolarının tasarım aşamasında yazılması
+- API contract’larının erken doğrulanması
+- Mock servislerle erken entegrasyon testi
+- Unit test coverage takibi
+
+Örnek:
+
+Backend ekibi bir OrderService geliştiriyor.
+
+Testçi:
+
+- Swagger dokümanını inceler
+- Status code senaryolarını çıkarır (200, 400, 401, 500)
+- Negatif senaryoları netleştirir
+- Boundary value analizi uygular
+
+Kod production’a çıkmadan riskler minimize edilir.
+
+**3. CI/CD Hatlarında Testin Konumu**
+
+DevOps ortamında testler manuel tetiklenen aktiviteler değil, pipeline’ın parçasıdır.
+
+Tipik bir CI/CD akışı:
+
+- Developer PR açar
+- Pipeline tetiklenir
+- Unit testler çalışır
+- Static code analysis yapılır
+- API testleri koşar
+- UI smoke testleri çalışır
+- Build deploy edilir
+
+Eğer herhangi bir test fail olursa:
+
+- Merge engellenir
+- Release bloke olur
+
+Burada test uzmanının görevi sadece test yazmak değildir. Aynı zamanda:
+
+- Hangi testler PR aşamasında koşmalı?
+- Hangi testler nightly çalışmalı?
+- Hangi testler release öncesi koşmalı?
+
+bunların stratejisini belirlemektir.
+
+**4. Test Piramidi ve Strateji**
+
+DevOps ortamında her şeyi UI’dan test etmeye kalkarsan pipeline çöker.
+
+Sağlıklı dağılım:
+
+- %60–70 Unit Test
+- %20–30 API/Service Test
+- %5–10 UI Test
+
+Örnek:
+
+Bir ödeme sisteminde:
+
+- Komisyon hesaplama → Unit test
+- Ödeme oluşturma API’si → API test
+- “Ödeme başarılı” ekranı → UI smoke
+
+Her şey UI’dan test edilirse:
+
+- Süre uzar
+- Flaky test artar
+- Güven azalır
+
+**5. Hız ve Kalite Dengesi**
+
+DevOps ortamında en büyük hata şudur:
+
+“Hızlı çıkalım, sonra düzeltiriz.”
+
+Gerçek yaklaşım şu olmalı:
+
+- Kritik path için otomasyon zorunlu
+- Regression suite nightly çalışmalı
+- Smoke testler her deploy’da koşmalı
+- Prod ortamı monitoring ile desteklenmeli
+
+Prod ortamı monitoring ile desteklenmeli; teknik metrikler (error rate, latency v.b) ve iş metrikleri (başarılı işlem oranı v.b) izlenmeli, anomali durumlarında otomatik alarm mekanizması devreye girmelidir.
+
+Örneğin:
+
+E-ticaret sisteminde checkout flow kırıldıysa:
+
+- Bu, smoke testle anında yakalanmalı
+- Kullanıcı rapor etmeden önce pipeline bunu durdurmalı
+
+**6. Agile + DevOps Ortamında Testçinin Evrimi**
+
+Modern test uzmanı:
+
+- Sadece bug bulan kişi değildir
+- Risk analisti gibi düşünür
+- Süreç tasarımına katkı sağlar
+- Otomasyon stratejisi kurar
+- Monitoring (İzleme) ve observability (Gözlemlenebilirlik) kavramlarını bilir
+- Async job ve queue davranışlarını test eder
+
+Monitoring: Sistemin sağlık durumunu önceden belirlenmiş metrikler (error rate, response time, CPU vb.) üzerinden sürekli izleme ve eşik değer aşıldığında alarm üretme sürecidir
+
+Observability: Bir sistemde sorun oluştuğunda, log, metric ve trace verilerini kullanarak problemin nedenini derinlemesine analiz edebilme ve “neden oldu?” sorusuna cevap verebilme yeteneğidir
+
+Örneğin:
+
+Queue kullanan sistemlerde:
+
+- Duplicate işlem test edilir
+- Retry mekanizması test edilir
+- Eventual consistency (Zamanla sağlanan tutarlılık) senaryoları doğrulanır
+
+Retry mekanizması : Geçici hata durumunda sistemin işlemi tekrar deneme davranışı doğru çalışıyor mu, kontrol edilir
+
+Eventual consistency senaryoları doğrulanır; dağıtık sistemlerde işlemin sonucunun anlık değil, belirli bir süre sonunda tüm bileşenlerde tutarlı hâle gelip gelmediği test edilir
+
+**7. Gerçek Hayat Örneği**
+
+Bir fintech uygulamasında:
+
+- PR açıldığında 4 dakikalık smoke suite koşuyor
+- Nightly 45 dakikalık regression suite var
+- Haftalık full E2E koşuyor
+- Production’da health check endpoint’leri izleniyor
+
+Bu yapı sayesinde:
+
+- Kritik bug’lar merge olmadan yakalanıyor
+- Uzun regression sprint içinde blokaj yaratmıyor
+- Release günü sürpriz yaşanmıyor
 
 ---
 
