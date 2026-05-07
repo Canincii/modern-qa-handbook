@@ -88,7 +88,6 @@ Bu çalışma;
 - Risk, veri ve otomasyon odaklı düşünen,
 - Modern yazılım geliştirme süreçlerine entegre çalışabilen
 
-QA profesyonelleri için hazırlanmıştır.
 
 ---
 

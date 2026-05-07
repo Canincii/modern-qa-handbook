@@ -156,6 +156,7 @@ Yazılım geliştirme sürecinin sonunda, ürün müşteriye sunulmadan önce ve
 
 ## **2.1 Agile ve DevOps Ortamlarında Test**
 
+<<<<<<< HEAD
 Agile metodolojisi, yazılım geliştirme sürecini iteratif ve hızlı teslimat odaklı hâle getirmiştir. Bu dönüşüm, test uzmanının rolünü klasik “sprint sonunda test eden kişi” modelinden çıkarıp, sürecin başından itibaren kaliteyi sahiplenen bir rol hâline getirmiştir.
 
 **1. Agile’da Test Uzmanının Rolü**
@@ -318,6 +319,9 @@ Bu yapı sayesinde:
 - Kritik bug’lar merge olmadan yakalanıyor
 - Uzun regression sprint içinde blokaj yaratmıyor
 - Release günü sürpriz yaşanmıyor
+=======
+Agile metodolojisi, yazılım geliştirme sürecini hızlandırmış ve test uzmanının rolünü önemli ölçüde dönüştürmüştür. DevOps çerçevesinde test ve geliştirme süreçleri entegre edilmiş, kısıtlı zaman dilimlerinde kaliteyi sürdürülebilir şekilde sağlamak gerekli hâle gelmiştir. CI/CD hatlarında testler otomatikleştirilir, her sprint sürecinde düzenli olarak çalıştırılır ve hızlı geri bildirim sağlanır.
+>>>>>>> 86751f4 (chore: small adjustments)
 
 ---
 
@@ -916,7 +920,6 @@ Test metrikleri, test sürecinin etkinliğini ölçmek ve karar alma süreçleri
    Test Edilen Kod / Toplam Kod × 100
 
 Bu metrikler, kalite trendlerini izlemek ve riskli alanları belirlemek için düzenli olarak analiz edilmelidir.
-
 ---
 
 ## **11.2 Etkili Test Raporu**
